@@ -1,0 +1,138 @@
+/* Angka Indonesia — original design: deep green (archipelago forests),
+   terracotta (volcanic earth) and warm gold on off-white. System fonts only. */
+:root {
+  --green: #0e7a5f;
+  --green-dark: #0a5c48;
+  --terra: #c2410c;
+  --gold: #b8860b;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --bg: #f8faf7;
+  --soft: #eef4ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.site-header {
+  background: var(--green-dark);
+  color: #fff;
+  padding: 18px 0 0;
+}
+.header-inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.brand {
+  color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.tagline { margin: 0; color: #c9e8dd; font-size: 14px; }
+#nav { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 12px; }
+#nav a {
+  color: #d9efe7; text-decoration: none; padding: 9px 13px;
+  border-radius: 8px 8px 0 0; font-weight: 600; font-size: 15px;
+}
+#nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+#nav a.active { background: var(--bg); color: var(--green-dark); }
+main { padding: 22px 0 40px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 4px 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; margin: 0 0 8px; }
+h3 { font-size: 17px; margin: 20px 0 8px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 20px; }
+a { color: var(--green); }
+.hero {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: #fff; border-radius: 16px; padding: 20px 26px; margin-bottom: 16px;
+}
+.hero h1 { color: #fff; font-size: 34px; margin: 6px 0 10px; }
+.hero .lede { color: #d9efe7; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; margin: 0; color: #fbbf24; font-weight: 700; }
+.hero-facts { color: #e6f2ec; font-size: 15px; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.chip {
+  background: #fff; color: var(--green-dark); font-weight: 700; text-decoration: none;
+  padding: 9px 16px; border-radius: 999px; font-size: 14px;
+}
+.chip:hover { background: #fef3c7; }
+.kpis {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green);
+  border-radius: 12px; padding: 13px 16px;
+}
+.kpi:nth-child(3n+2) { border-left-color: var(--terra); }
+.kpi:nth-child(3n) { border-left-color: var(--gold); }
+.kpi-label { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.kpi-value { margin: 6px 0 2px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.kpi-note { margin: 0; font-size: 13px; color: var(--muted); }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px 24px; margin-bottom: 20px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-col .panel { margin-bottom: 0; }
+canvas { display: block; width: 100%; }
+.source-line { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.chart-note { font-weight: 600; margin: 12px 0 0; }
+.muted { color: var(--muted); }
+.facts div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; text-align: right; }
+.news { padding-left: 20px; }
+.news li { margin-bottom: 10px; }
+.legend { list-style: none; padding: 0; margin: 12px 0 0; }
+.legend li { padding: 5px 0; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 14px; }
+.control-label { font-weight: 700; font-size: 14px; margin-left: 6px; }
+.controls button {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink);
+}
+.controls button:hover { border-color: var(--green); }
+.controls button.on { background: var(--green); border-color: var(--green); color: #fff; }
+.search-label { font-weight: 700; font-size: 14px; }
+.search-label input {
+  font: inherit; font-weight: 400; padding: 7px 10px; border: 1px solid var(--line);
+  border-radius: 8px; margin-left: 6px; min-width: 190px;
+}
+.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
+.data-table th, .data-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--soft); }
+.data-table td:last-child, .data-table th:last-child { text-align: right; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mini-card { background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+.mini-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.mini-value { margin: 4px 0 2px; font-size: 20px; font-weight: 800; }
+.mini-note { margin: 0; font-size: 12px; color: var(--muted); }
+.source-list { padding-left: 20px; }
+.source-list li { margin-bottom: 16px; }
+.site-footer {
+  border-top: 3px solid var(--green); background: #fff;
+  padding: 22px 0 30px; color: var(--muted); font-size: 14px;
+}
+@media (max-width: 760px) {
+  h1 { font-size: 28px; }
+  .hero { padding: 22px 20px; }
+  .hero h1 { font-size: 30px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  #nav a { padding: 8px 9px; font-size: 14px; }
+  .kpi-value { font-size: 24px; }
+  .search-label input { min-width: 150px; }
+}
+@media (max-width: 480px) {
+  .kpis, .cards { grid-template-columns: 1fr; }
+  .facts div { flex-direction: column; gap: 0; }
+  .facts dd { text-align: left; }
+}
